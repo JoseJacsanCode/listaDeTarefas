@@ -37,6 +37,37 @@ class TodoListPage extends StatelessWidget {
                   child: Icon(Icons.add, color: Colors.white, size: 30,)
                 )
               ],
+            ),
+            SizedBox(height: 16,),
+            ListView(
+              shrinkWrap: true,
+              children: [
+                Container(
+                  height: 50,
+                  color: Colors.red,
+                ),
+              ],
+            ),
+            SizedBox(height: 16,),
+            Row(
+              children: [
+                Expanded(child: Text('Você possui 0 tarefas pendentes')),
+                SizedBox(width: 8,),
+                ElevatedButton(
+                  onPressed: () {}, 
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFF00EEFF),
+                    foregroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    padding: EdgeInsets.all(14),
+                  ),
+                  child: Text('Limpar tudo', style: TextStyle(
+                    color: Colors.white
+                  ),)
+                )
+              ],
             )
           ],
         ),
