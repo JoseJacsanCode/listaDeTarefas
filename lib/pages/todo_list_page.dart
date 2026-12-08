@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TodoListPage extends StatelessWidget {
-  TodoListPage({super.key});
+ const TodoListPage({super.key});
 
-  final TextEditingController emailController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -13,30 +12,35 @@ class TodoListPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            TextField(
-              controller: emailController,
-              decoration: InputDecoration(labelText: 'E-mail'),
-              onChanged: onChanged,
-            ),
-            ElevatedButton(
-              onPressed: () {
-                login();
-              },
-              child: Text('Entrar'),
-            ),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(),
+                      labelText: 'Adicione uma tarefa...',
+                      hintText: 'Ex.: Estudar Flutter'
+                    ),
+                  ),
+                ),
+                SizedBox(width: 8,),
+                ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFF00EEFF),
+                    foregroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    padding: EdgeInsets.all(15.5),
+                  ),
+                  child: Icon(Icons.add, color: Colors.white, size: 30,)
+                )
+              ],
+            )
           ],
         ),
       ),
     );
-  }
-
-  void login() {
-    String text = emailController.text;
-    print(text);
-    emailController.clear();
-  }
-
-  void onChanged(String text) {
-    print(text);
   }
 }
